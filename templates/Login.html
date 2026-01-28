@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - BNK Secure Call</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="login-card">
+      <div class="logo-large">BNK</div>
+      <p style="color: var(--secondary-text); margin-bottom: 1rem;">Secure Video Calling</p>
+      
+      <form id="loginForm" class="login-form">
+        <div class="login-input-group">
+          <label for="username" style="font-size: 0.9rem; margin-left: 0.2rem;">Nom d'utilisateur</label>
+          <input 
+            type="text" 
+            id="username" 
+            class="login-input" 
+            placeholder="Entrez votre nom..." 
+            required 
+            autocomplete="off"
+            autofocus
+          >
+        </div>
+        <button type="submit" class="login-btn">
+            Rejoindre <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+        </button>
+      </form>
+    </div>
+
+    <script>
+      document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value.trim();
+        if(username) {
+          sessionStorage.setItem('bnk_username', username);
+          window.location.href = '/index';
+        }
+      });
+    </script>
+  </body>
+</html>
