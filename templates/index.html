@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebRTC Secure Call</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.js"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <header>
+        <div class="logo">
+          <span>BNK</span>
+        </div>
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span>Online</span>
+        </div>
+      </header>
+
+      <div class="content-wrapper">
+        <main class="video-grid">
+        
+
+          <div class="video-card">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <div class="video-label">Remote User</div>
+          </div>
+  
+        
+          <div class="video-card">
+            <video id="localVideo" autoplay playsinline muted></video>
+            <div class="video-label">You</div>
+          </div>
+        </main>
+        
+        <aside class="chat-container glass-panel">
+            <div class="chat-header">
+                <h3>Chat Room</h3>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+               
+            </div>
+      <div class="chat-input-area" >
+    <input type="text" id="chatInput" placeholder="Type a message..." required>
+    <button id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+</div>
+
+        </aside>
+      </div>
+
+      <div class="controls">
+        <button class="control-btn" title="Mute (Disabled)">
+          <i class="fas fa-microphone"></i>
+        </button>
+        <button class="control-btn" title="Stop Video (Disabled)">
+          <i class="fas fa-video"></i>
+        </button>
+        <button class="control-btn danger" title="End Call (Disabled)">
+          <i class="fas fa-phone-slash"></i>
+        </button>
+        <button class="control-btn" title="Settings (Disabled)">
+          <i class="fas fa-cog"></i>
+        </button>
+      </div>
+
+        <footer>
+            <span> 2026 BNK Secure Call. All rights reserved.</span>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
